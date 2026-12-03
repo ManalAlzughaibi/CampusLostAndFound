@@ -1,5 +1,6 @@
 package lostandfound;
 
+import javax.swing.*;
 import java.sql.SQLException;
 import java.io.IOException;
 
@@ -11,16 +12,14 @@ public class CampusLostAndFound {
 
             DatabaseInitializer.initialize();
 
-            System.out.println(
-                    "Database initialized successfully!");
+            SwingUtilities.invokeLater(() -> {
+                new LoginFrame().setVisible(true);
+            });
 
-            System.out.println(
-                    "Campus Lost and Found System is ready!");
+        } catch (SQLException | IOException ex) {
 
-        } catch (SQLException | IOException e) {
-
-            System.out.println(
-                    "Database error: " + e.getMessage());
+            JOptionPane.showMessageDialog(null,
+                    "Unable to initialize the database.");
         }
     }
 }
