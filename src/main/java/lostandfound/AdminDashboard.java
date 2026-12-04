@@ -1,4 +1,3 @@
-
 package lostandfound;
 
 import javax.swing.*;
@@ -41,11 +40,13 @@ public class AdminDashboard extends JFrame {
 
         JButton approveButton = new JButton("Approve Claim");
         JButton rejectButton = new JButton("Reject Claim");
+        JButton manageItemsButton = new JButton("Manage Items");
         JButton refreshButton = new JButton("Refresh");
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.add(approveButton);
         buttonPanel.add(rejectButton);
+        buttonPanel.add(manageItemsButton);
         buttonPanel.add(refreshButton);
 
         mainPanel.add(title, BorderLayout.NORTH);
@@ -56,6 +57,7 @@ public class AdminDashboard extends JFrame {
 
         approveButton.addActionListener(e -> approveClaim());
         rejectButton.addActionListener(e -> rejectClaim());
+        manageItemsButton.addActionListener(e -> new ManageItemsFrame().setVisible(true));
         refreshButton.addActionListener(e -> loadClaims());
 
         loadClaims();
@@ -98,7 +100,9 @@ public class AdminDashboard extends JFrame {
         } catch (SQLException e) {
 
             JOptionPane.showMessageDialog(this,
-                    "Error loading claims: " + e.getMessage());
+                    "Unable to load claims. Please try again later.",
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -190,7 +194,9 @@ public class AdminDashboard extends JFrame {
         } catch (SQLException e) {
 
             JOptionPane.showMessageDialog(this,
-                    "Error approving claim: " + e.getMessage());
+                    "Unable to approve the claim. Please try again later.",
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
         }
 
         loadClaims();
@@ -252,7 +258,9 @@ public class AdminDashboard extends JFrame {
         } catch (SQLException e) {
 
             JOptionPane.showMessageDialog(this,
-                    "Error rejecting claim: " + e.getMessage());
+                    "Unable to reject the claim. Please try again later.",
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
         }
 
         loadClaims();

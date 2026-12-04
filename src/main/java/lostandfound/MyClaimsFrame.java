@@ -19,6 +19,7 @@ private final ClaimDAO claimDAO = new ClaimDAO(); // DAO to fetch claims
 
 public MyClaimsFrame(int studentId) { // Constructor receiving student ID
     initComponents(); // Build UI components
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
     this.studentId = studentId; // Save student ID
     setLocationRelativeTo(null); // Center window on screen
     loadClaims(); // Load student's claims right away
@@ -50,7 +51,10 @@ private void loadClaims() { // Fetch claims from DB and fill table
 
         tblClaims.setModel(model); // Apply model to JTable
     } catch (SQLException ex) { // Handle DB error
-        JOptionPane.showMessageDialog(this, "Error loading claims: " + ex.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this,
+                "Unable to load your claims. Please try again later.",
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE);
     }
 }   
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MyClaimsFrame.class.getName());

@@ -151,11 +151,15 @@ public class LoginFrame extends JFrame implements ActionListener {
 
             JOptionPane.showMessageDialog(this,
                     "Welcome " + name + "\nStudent login successful.");
+            new StudentDashboard(studentId).setVisible(true);
+            dispose();
 
         } else if ("Admin".equals(role)) {
 
             JOptionPane.showMessageDialog(this,
                     "Welcome " + name + "\nAdmin login successful.");
+            new AdminDashboard().setVisible(true);
+            dispose();
 
         } else {
 

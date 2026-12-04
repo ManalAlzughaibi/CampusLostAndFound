@@ -355,7 +355,7 @@ public class ManageItemsFrame extends JFrame {
     private void showDatabaseError(Exception ex) {
 
         JOptionPane.showMessageDialog(this,
-            "Database operation failed:\n" + ex.getMessage(),
+            "Unable to complete the database operation. Please try again.",
             "Database error",
             JOptionPane.ERROR_MESSAGE);
     }

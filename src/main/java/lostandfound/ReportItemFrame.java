@@ -191,8 +191,7 @@ public class ReportItemFrame extends JFrame {
     private void showDatabaseError(Exception ex) {
 
         JOptionPane.showMessageDialog(this,
-            "Could not complete the database operation:\n"
-            + ex.getMessage(),
+            "Unable to complete the database operation. Please try again.",
             "Database error",
             JOptionPane.ERROR_MESSAGE);
     }

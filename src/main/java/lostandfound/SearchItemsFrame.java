@@ -96,6 +96,7 @@ public SearchItemsFrame(int studentId) {
     JButton resetButton = new JButton("Reset");
     JButton refreshButton = new JButton("Refresh");
     JButton detailsButton = new JButton("View Details");
+    JButton claimButton = new JButton("Claim Item");
     JButton backButton = new JButton("Back");
 
     JPanel buttonPanel = new JPanel(new FlowLayout());
@@ -104,6 +105,7 @@ public SearchItemsFrame(int studentId) {
     buttonPanel.add(resetButton);
     buttonPanel.add(refreshButton);
     buttonPanel.add(detailsButton);
+    buttonPanel.add(claimButton);
     buttonPanel.add(backButton);
 
     JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
@@ -136,6 +138,8 @@ public SearchItemsFrame(int studentId) {
     });
 
     detailsButton.addActionListener(e -> showDetails());
+    
+    claimButton.addActionListener(e -> claimItem());
 
     backButton.addActionListener(e -> dispose());
 
@@ -195,4 +199,42 @@ private void showDetails() {
 
     new ItemDetailsFrame(studentId, item).setVisible(true);
 }
+
+private void claimItem() {
+
+        int selectedRow = table.getSelectedRow();
+
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Please select an item first.",
+                    "Warning",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int row = table.convertRowIndexToModel(selectedRow);
+
+        int itemId = Integer.parseInt(model.getValueAt(row, 0).toString());
+        String itemName = model.getValueAt(row, 1).toString();
+        String reportType = model.getValueAt(row, 5).toString();
+        String status = model.getValueAt(row, 6).toString();
+
+        if (!"Found".equalsIgnoreCase(reportType)) {
+            JOptionPane.showMessageDialog(this,
+                    "Ownership claims can only be submitted for found items.",
+                    "Invalid Selection",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if ("Returned".equalsIgnoreCase(status)) {
+            JOptionPane.showMessageDialog(this,
+                    "This item has already been returned.",
+                    "Item Returned",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        new SubmitClaimFrame(studentId, itemId, itemName).setVisible(true);
+    }
 }

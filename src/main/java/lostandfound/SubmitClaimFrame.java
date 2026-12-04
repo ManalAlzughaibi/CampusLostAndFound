@@ -21,6 +21,7 @@ public class SubmitClaimFrame extends javax.swing.JFrame {
 
 public SubmitClaimFrame(int studentId, int itemId, String itemTitle) { // Constructor with item & student data
     initComponents(); // Initialize UI components
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
     this.studentId = studentId; // Store student ID
     this.itemId = itemId; // Store item ID
     txtItemId.setText(String.valueOf(itemId)); // Display item ID
@@ -167,10 +168,12 @@ if (result.isSuccess()){//saved successfully
 } else {//rejected by rule
     JOptionPane.showMessageDialog(this, result.getMessage(), "Cannot Submit Claim", JOptionPane.ERROR_MESSAGE);//show error
 }
-} 
-catch (SQLException ex) {//BD error
-JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-}
+} catch (SQLException ex) { // DB error
+            JOptionPane.showMessageDialog(this,
+                    "Unable to submit your claim. Please try again later.",
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnSubmitActionPerformed
 
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
